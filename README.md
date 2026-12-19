@@ -7,10 +7,10 @@ Use it when you need to encrypt data at rest, hash passwords, sign or verify mes
 ## Install
 
 ```bash
-dotnet add package Cipher
+dotnet add package abderrelmsd.Cipher
 ```
 
-Packages are published to GitHub Packages; see `nuget.config` for the feed setup.
+Packages are published to nuget.org under the `abderrelmsd.` prefix.
 
 ## Quick start
 
@@ -22,7 +22,7 @@ byte[] sealed = await enc.EncryptAsync("data", plaintext, associatedData: tenant
 byte[] opened = await enc.DecryptAsync("data", sealed, associatedData: tenantIdBytes);
 ```
 
-Registering your own `IKeyStore` before `AddCipher` replaces the default in-memory one, for example with a vault-backed store. Keep is built on Cipher for this reason.
+Registering your own `IKeyStore` before `AddCipher` replaces the default in-memory one, for example with a vault-backed store. Keep is built on Cipher for this reason. A real deployment needs this: the default store loses every key on restart, so anything encrypted before the restart can never be decrypted (see [Keys](#keys)).
 
 ## Keys
 
@@ -37,7 +37,34 @@ await keys.RotateAsync("data");
 await keys.RotateAsync("sessions", KeyKind.EcdsaP256);
 ```
 
-Cipher never persists key material itself. The default `InMemoryKeyStore` is for development and tests.
+Cipher never persists key material itself. The default `InMemoryKeyStore` is for development and tests, and it loses every key when the app restarts.
+
+**Add your key store.** Implement `IKeyStore` for wherever you keep keys (a database, a cloud key vault) and register it before `AddCipher`:
+
+```csharp
+services.AddSingleton<IKeyStore, MyKeyStore>();
+services.AddCipher();
+```
+
+Key material is secret: protect it at rest in your store, for example by wrapping it with a key held by your cloud provider.
+
+**Prove it with the contract tests.** The `abderrelmsd.Cipher.Testing` package has the checks Cipher relies on (versions that only go up and are never reused, retired keys that still read, revoked keys that refuse, safe concurrent rotation). It does not depend on any test framework, so call it from one test in your own test project:
+
+```csharp
+[Fact]
+public Task My_store_satisfies_the_Cipher_contract() =>
+    KeyStoreContract.VerifyAsync(() => new MyKeyStore(connectionString));
+```
+
+If anything fails, it throws a `ContractViolationException` listing every failed check.
+
+**In-memory store outside Development.** When the app runs in a host (ASP.NET Core or the generic host) whose environment is not `Development`, and no `IKeyStore` is registered, the first use of the key store throws `InvalidOperationException` instead of silently generating keys that vanish on restart. This happens when the store is first resolved, not at startup. To accept the in-memory store on purpose (for example in a demo), set the option:
+
+```csharp
+services.AddCipher(o => o.AllowInMemoryKeyStore = true);
+```
+
+With no host (a plain `ServiceCollection`, as in unit tests), nothing is refused.
 
 ## Encryption (AES-256-GCM)
 
@@ -88,6 +115,7 @@ Section `Cipher`.
 |---|---|---|
 | `PasswordHashIterations` | `210000` | PBKDF2-HMAC-SHA512 iterations for new password hashes (OWASP 2023 guidance) |
 | `JwtClockSkew` | `00:01:00` | Clock skew tolerated when validating token lifetimes |
+| `AllowInMemoryKeyStore` | `false` | Allow the in-memory key store outside the Development environment (see [Keys](#keys)) |
 
 ## Errors
 

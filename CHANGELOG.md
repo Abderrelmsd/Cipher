@@ -6,10 +6,16 @@ All notable changes to Cipher are recorded here. The format follows [Keep a Chan
 
 ### Changed
 
+- NuGet package ID is now `abderrelmsd.Cipher` (the `abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
+- Now depends on `Microsoft.Extensions.Hosting.Abstractions` 10.0.12 (to read the host environment).
+- The default key store now uses the registered `TimeProvider`.
 - Package version set to 0.2.0, the version the other packages in this set already depend on.
 
 ### Added
 
+- `CipherOptions.AllowInMemoryKeyStore`. Outside the Development environment, using the default in-memory key store now throws `InvalidOperationException` unless this is set. It only applies when a host environment is registered, so plain `ServiceCollection` setups are unaffected.
+- `Cipher.Testing` package with `KeyStoreContract.VerifyAsync`, a framework-independent contract test for `IKeyStore` implementations.
+- README section on supplying your own key store.
 - GitHub Actions workflow that restores, builds, tests and packs on every push and pull request.
 - `SECURITY.md` and this changelog.
 - Package license (MIT) and tags in the NuGet package metadata.

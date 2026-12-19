@@ -2,7 +2,7 @@
   <PropertyGroup>
     <RepositoryUrl>https://github.com/Abderrelmsd/Cipher</RepositoryUrl>
     <PackageProjectUrl>https://github.com/Abderrelmsd/Cipher</PackageProjectUrl>
-    <PackageId>Cipher</PackageId>
+    <PackageId>abderrelmsd.Cipher</PackageId>
     <Description>Cryptography primitives: authenticated encryption, hashing, HMAC, key management/rotation and JWT signing.</Description>
     <PackageTags>dotnet;csharp;cryptography;encryption;jwt;hashing;key-management</PackageTags>
     <RootNamespace>Cipher</RootNamespace>
@@ -10,6 +10,7 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.IdentityModel.JsonWebTokens" Version="8.23.0" />
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.12" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.12" />
     <PackageReference Include="Microsoft.Extensions.Options.DataAnnotations" Version="10.0.12" />
