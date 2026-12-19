@@ -7,10 +7,10 @@ Use it when you need to encrypt data at rest, hash passwords, sign or verify mes
 ## Install
 
 ```bash
-dotnet add package abderrelmsd.Cipher
+dotnet add package Abderrelmsd.Cipher
 ```
 
-Packages are published to nuget.org under the `abderrelmsd.` prefix.
+Packages are published to nuget.org under the `Abderrelmsd.` prefix.
 
 ## Quick start
 
@@ -48,7 +48,7 @@ services.AddCipher();
 
 Key material is secret: protect it at rest in your store, for example by wrapping it with a key held by your cloud provider.
 
-**Prove it with the contract tests.** The `abderrelmsd.Cipher.Testing` package has the checks Cipher relies on (versions that only go up and are never reused, retired keys that still read, revoked keys that refuse, safe concurrent rotation). It does not depend on any test framework, so call it from one test in your own test project:
+**Prove it with the contract tests.** The `Abderrelmsd.Cipher.Testing` package has the checks Cipher relies on (versions that only go up and are never reused, retired keys that still read, revoked keys that refuse, safe concurrent rotation). It does not depend on any test framework, so call it from one test in your own test project:
 
 ```csharp
 [Fact]

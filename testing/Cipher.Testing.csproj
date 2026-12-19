@@ -2,7 +2,7 @@
   <PropertyGroup>
     <RepositoryUrl>https://github.com/Abderrelmsd/Cipher</RepositoryUrl>
     <PackageProjectUrl>https://github.com/Abderrelmsd/Cipher</PackageProjectUrl>
-    <PackageId>abderrelmsd.Cipher.Testing</PackageId>
+    <PackageId>Abderrelmsd.Cipher.Testing</PackageId>
     <Description>Contract tests for Cipher key-store implementations: prove your IKeyStore behaves the way Cipher relies on.</Description>
     <PackageTags>dotnet;csharp;cryptography;key-management;testing;contract-tests</PackageTags>
     <RootNamespace>Cipher.Testing</RootNamespace>

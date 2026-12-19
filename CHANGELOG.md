@@ -6,7 +6,7 @@ All notable changes to Cipher are recorded here. The format follows [Keep a Chan
 
 ### Changed
 
-- NuGet package ID is now `abderrelmsd.Cipher` (the `abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
+- NuGet package ID is now `Abderrelmsd.Cipher` (the `Abderrelmsd.` prefix avoids clashes on nuget.org). Namespaces and assembly names are unchanged. Packages come from nuget.org, so the GitHub Packages feed and its sign-in are gone from `nuget.config` and CI.
 - Now depends on `Microsoft.Extensions.Hosting.Abstractions` 10.0.12 (to read the host environment).
 - The default key store now uses the registered `TimeProvider`.
 - Package version set to 0.2.0, the version the other packages in this set already depend on.
