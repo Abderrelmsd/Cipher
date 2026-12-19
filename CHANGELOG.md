@@ -4,11 +4,15 @@ All notable changes to Cipher are recorded here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+### Changed
+
+- Package version set to 0.2.0, the version the other packages in this set already depend on.
+
 ### Added
 
 - GitHub Actions workflow that restores, builds, tests and packs on every push and pull request.
 - `SECURITY.md` and this changelog.
 
-## [0.1.0]
+## [0.2.0]
 
 The version current when this repository was made public. Earlier history was not kept in this file.
