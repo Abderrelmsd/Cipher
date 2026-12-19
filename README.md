@@ -30,7 +30,9 @@ Registering your own `IKeyStore` before `AddCipher` replaces the default in-memo
 
 - `RotateAsync("name")` creates the next version, makes it the active one, and retires the previous version. Retired versions can still decrypt and verify, but are no longer used to encrypt or sign.
 - `RevokeAsync` makes a version unusable everywhere.
-- Key kinds: a symmetric key (AES-256, HMAC, and HS256 tokens) or `KeyKind.EcdsaP256` (ES256 tokens).
+- Key kinds: a symmetric key (AES-256, HMAC, and HS256 tokens), `KeyKind.EcdsaP256` (ES256 tokens), or `KeyKind.Rsa2048` (DKIM
+  rsa-sha256 signing; `RsaKeys.PrivateKeyPem` gives the PEM an MTA signs with and `RsaKeys.PublicKeyBase64` the DNS `p=` value; never
+  used for tokens).
 
 ```csharp
 await keys.RotateAsync("data");
@@ -39,7 +41,9 @@ await keys.RotateAsync("sessions", KeyKind.EcdsaP256);
 
 Cipher never persists key material itself. The default `InMemoryKeyStore` is for development and tests, and it loses every key when the app restarts.
 
-**Add your key store.** Implement `IKeyStore` for wherever you keep keys (a database, a cloud key vault) and register it before `AddCipher`:
+**Durable keys.** [Keep](https://github.com/Abderrelmsd/Keep) provides `AddKeepPostgresKeyStore`, a Postgres key store that seals every key under a root key you keep outside the database. Call it before `AddCipher`.
+
+**Your own key store.** Implement `IKeyStore` for wherever else you keep keys (another database, a cloud key vault) and register it before `AddCipher`:
 
 ```csharp
 services.AddSingleton<IKeyStore, MyKeyStore>();
@@ -95,6 +99,14 @@ if (ok && hasher.NeedsRehash(hash)) { /* store hasher.Hash(candidate) after you 
 ## HMAC
 
 `IHmacService.SignAsync` and `VerifyAsync` use versioned keys from the key store. The stateless `Sign` and `Verify` overloads take a secret you fetched elsewhere, for example from Keep. Verification is always constant-time.
+
+## Digital signatures (ES256)
+
+`IDigitalSignatureService` signs with an `EcdsaP256` key from the store (`SignAsync`) and verifies by key version, or by a
+public key given as PEM, so anyone can check a signature without a shared secret (a signed data package, say).
+`ExportPublicKeyPemAsync` hands out the public key; `CreateKeyPair`, `Sign(privateKeyPem, …)` and `Verify(publicKeyPem, …)`
+serve tooling outside the store. Signatures are the 64-byte IEEE P1363 form JWS uses, so they interoperate with plain .NET
+`ECDsa.SignData`/`VerifyData`.
 
 ## JWT
 
