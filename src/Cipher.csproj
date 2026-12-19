@@ -4,6 +4,7 @@
     <PackageProjectUrl>https://github.com/Abderrelmsd/Cipher</PackageProjectUrl>
     <PackageId>Cipher</PackageId>
     <Description>Cryptography primitives: authenticated encryption, hashing, HMAC, key management/rotation and JWT signing.</Description>
+    <PackageTags>dotnet;csharp;cryptography;encryption;jwt;hashing;key-management</PackageTags>
     <RootNamespace>Cipher</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
